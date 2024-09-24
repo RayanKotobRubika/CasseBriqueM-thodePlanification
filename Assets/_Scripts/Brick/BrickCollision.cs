@@ -5,11 +5,13 @@ public class BrickCollision : MonoBehaviour
 {
     [SerializeField] private float dropRate = 50f;
 
-    [SerializeField] private bool lootEnabled = false;
+    [SerializeField] private LootTableData lootTableData;
 
-    [SerializeField] private LootTable _lootTable;
+    private GameObject powerUpObject;
 
-    [SerializeField] private PowerUp dropPowerUp;
+    private PowerUpData dropPowerUpData;
+
+    private bool lootEnabled = false;
 
     private void Start()
     {
@@ -20,8 +22,8 @@ public class BrickCollision : MonoBehaviour
     {
         if (other.gameObject.GetComponent<Rigidbody2D>() && lootEnabled)
         {
-            dropPowerUp = _lootTable.GetDrop();
-            Debug.Log(dropPowerUp.powerUpName);
+            GeneratePowerUp();
+
             gameObject.SetActive(false); //ou destroy à voir
         }
     }
@@ -39,5 +41,14 @@ public class BrickCollision : MonoBehaviour
         {
             lootEnabled = false;
         }
+    }
+
+    private void GeneratePowerUp()
+    {
+        dropPowerUpData = lootTableData.GetDrop();
+
+        powerUpObject = dropPowerUpData.powerUpPrefab;
+
+        Instantiate(powerUpObject, transform.position, Quaternion.identity);
     }
 }

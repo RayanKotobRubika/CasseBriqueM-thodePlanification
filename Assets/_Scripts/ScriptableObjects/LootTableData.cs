@@ -3,14 +3,17 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-[CreateAssetMenu(menuName = "LootTable")]
-public class LootTable : ScriptableObject
+[CreateAssetMenu(menuName = "LootTableData")]
+public class LootTableData : ScriptableObject
 {
     [Serializable]
     public class Drop
     {
-        public PowerUp drop;
-       [Tooltip("Plus le weight est grand, plus le power up a de chance d'être drop, le weight peut être une valeur tel que 500, 1000, 2, etc...")] public int weight;
+        public PowerUpData drop;
+
+        [Tooltip(
+            "Plus le weight est grand, plus le power up a de chance d'être drop, le weight peut être une valeur tel que 500, 1000, 2, etc...")]
+        public int weight;
     }
 
     [SerializeField] private List<Drop> table;
@@ -39,7 +42,7 @@ public class LootTable : ScriptableObject
         }
     }
 
-    public PowerUp GetDrop()
+    public PowerUpData GetDrop()
     {
         int roll = Random.Range(0, TotalWeight);
 
