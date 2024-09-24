@@ -9,6 +9,7 @@ public class Racket : MonoBehaviour
     public float Radius;
     public Transform RacketZone;
     public Vector2 AreaSize;
+    public float BallSendSpeed;
 
     private void Awake()
     {
@@ -43,6 +44,4 @@ public class Racket : MonoBehaviour
 
         transform.position = racketPos;
     }
-    
-    
 }
