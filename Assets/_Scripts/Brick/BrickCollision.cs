@@ -47,8 +47,6 @@ public class BrickCollision : MonoBehaviour
     {
         dropPowerUpData = lootTableData.GetDrop();
 
-        powerUpObject = dropPowerUpData.powerUpPrefab;
-
-        Instantiate(powerUpObject, transform.position, Quaternion.identity);
+        Instantiate(dropPowerUpData.powerUpPrefab, transform.position, Quaternion.identity);
     }
 }
