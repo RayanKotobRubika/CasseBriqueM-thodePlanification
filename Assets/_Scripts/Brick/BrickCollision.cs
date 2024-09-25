@@ -23,8 +23,7 @@ public class BrickCollision : MonoBehaviour
         if (other.gameObject.GetComponent<Rigidbody2D>() && lootEnabled)
         {
             GeneratePowerUp();
-
-            gameObject.SetActive(false); //ou destroy à voir
+            gameObject.SetActive(false);
         }
     }
 

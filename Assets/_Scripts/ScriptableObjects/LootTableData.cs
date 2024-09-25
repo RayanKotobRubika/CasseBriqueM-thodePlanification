@@ -9,25 +9,22 @@ public class LootTableData : ScriptableObject
     [Serializable]
     public class Drop
     {
-        public PowerUpData drop;
+        public PowerUpData powerUpData;
 
         [Tooltip(
-            "Plus le weight est grand, plus le power up a de chance d'être drop, le weight peut être une valeur tel que 500, 1000, 2, etc...")]
-        public int weight;
+            "Plus le weight est grand, plus le power up a de chance d'être drop, le weight est un float tel que 500 / 1000 / 2,2345929 / etc...")]
+        public float weight;
     }
 
     [SerializeField] private List<Drop> table;
 
-    [NonSerialized] private int totalWeight = -1;
+    [SerializeField] private float totalWeight;
 
-    private int TotalWeight
+    private float TotalWeight
     {
         get
         {
-            if (totalWeight == -1)
-            {
-                CalculateTotalWeight();
-            }
+            CalculateTotalWeight();
 
             return totalWeight;
         }
@@ -35,26 +32,29 @@ public class LootTableData : ScriptableObject
 
     private void CalculateTotalWeight()
     {
-        totalWeight = 0;
-        for (int i = 0; i < table.Count; i++)
+        totalWeight = 0f;
+        foreach (var drop in table)
         {
-            totalWeight += table[i].weight;
+            totalWeight += drop.weight;
         }
     }
 
     public PowerUpData GetDrop()
     {
-        int roll = Random.Range(0, TotalWeight);
+        float randomNumber = Random.Range(0, TotalWeight);
 
-        for (int i = 0; i < table.Count; i++)
+        float currentProbability = 0;
+
+        foreach (var drop in table)
         {
-            roll -= table[i].weight;
-            if (roll < 0)
+            currentProbability += drop.weight;
+
+            if (currentProbability > randomNumber)
             {
-                return table[i].drop;
+                return drop.powerUpData;
             }
         }
 
-        return table[0].drop;
+        return table[0].powerUpData;
     }
 }
