@@ -410,10 +410,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e1b673c83ddfc04b9a51665dc9a8929, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dropRate: 50
-  lootEnabled: 0
-  _lootTable: {fileID: 11400000, guid: 25278b9405573ab4e9d82321aca0c5e0, type: 2}
-  dropPowerUp: {fileID: 0}
+  dropRate: 0.5
+  lootTableData: {fileID: 11400000, guid: 25278b9405573ab4e9d82321aca0c5e0, type: 2}
 --- !u!61 &1035419420
 BoxCollider2D:
   m_ObjectHideFlags: 0

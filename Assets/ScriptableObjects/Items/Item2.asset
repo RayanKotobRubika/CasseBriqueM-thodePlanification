@@ -12,5 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a07c64ecf3180f4887bddb28b6839bd, type: 3}
   m_Name: Item2
   m_EditorClassIdentifier: 
-  powerUpName: 2
-  powerUpSprite: {fileID: 0}
+  powerUpPrefab: {fileID: 551740980942986430, guid: 8a5e467653d4eca4b9e7c2b9541898e2, type: 3}
