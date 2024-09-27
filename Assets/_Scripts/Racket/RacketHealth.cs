@@ -18,4 +18,9 @@ public class RacketHealth : MonoBehaviour
         if (_currentBallNumber <= 0)
             GameManager.Instance.GameLost();
     }
+
+    public void AddBallCharge()
+    {
+        _currentBallNumber++;
+    }
 }

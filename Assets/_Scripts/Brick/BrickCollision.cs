@@ -21,14 +21,13 @@ public class BrickCollision : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        if (other.gameObject.GetComponent<Ball>())
-        {
-            gameObject.SetActive(false);
+        if (!other.gameObject.TryGetComponent(out BallMovement ball)) return;
+        
+        gameObject.SetActive(false);
 
-            if (lootEnabled)
-            {
-                GeneratePowerUp();
-            }
+        if (lootEnabled)
+        {
+            GeneratePowerUp();
         }
     }
 
@@ -44,5 +43,10 @@ public class BrickCollision : MonoBehaviour
         dropPowerUpData = lootTableData.GetDrop();
 
         Instantiate(dropPowerUpData.powerUpPrefab, transform.position, Quaternion.identity);
+    }
+
+    public void DisableColliders()
+    {
+        
     }
 }

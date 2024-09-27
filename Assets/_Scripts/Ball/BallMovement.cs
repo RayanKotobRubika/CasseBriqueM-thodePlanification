@@ -22,8 +22,7 @@ public class BallMovement : MonoBehaviour
     private void Update()
     {
         if (transform.position.y < MinY)
-        {
-        }
+            GameManager.Instance.HandleBallLoss();
     }
 
     private void FixedUpdate()
@@ -34,6 +33,9 @@ public class BallMovement : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         RacketMovement racketMovement = collision.gameObject.GetComponent<RacketMovement>();
+
+        if (!GameManager.Instance.BricksAreEnabled)
+            GameManager.Instance.ToggleBricks();
         
         if (racketMovement != null)
         {
