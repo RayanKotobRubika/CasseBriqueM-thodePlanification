@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   table:
   - powerUpData: {fileID: 11400000, guid: 5998c347a053fe34283bbc29a88db85e, type: 2}
-    weight: 500
+    weight: 10
   - powerUpData: {fileID: 11400000, guid: 0bd08fdbee8700e4281b9db7eae8c948, type: 2}
-    weight: 200
+    weight: 10
   - powerUpData: {fileID: 11400000, guid: 73201d15432a1904a92f22e61ade11f3, type: 2}
     weight: 10
   - powerUpData: {fileID: 11400000, guid: c7efb01ad9426244b809f748037b8cde, type: 2}
-    weight: 1
+    weight: 10
+  totalWeight: 40

@@ -22,5 +22,6 @@ public class RacketHealth : MonoBehaviour
     public void AddBallCharge()
     {
         _currentBallNumber++;
+        Debug.Log(_currentBallNumber);
     }
 }

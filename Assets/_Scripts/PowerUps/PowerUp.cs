@@ -16,8 +16,9 @@ public class PowerUp : MonoBehaviour
     {
         if (!other.gameObject.GetComponent<RacketMovement>()) return;
         
-        other.GetComponent<PowerUpStock>().AddPowerUpInGoodList(this);
-        gameObject.SetActive(false);
+        other.GetComponent<PowerUpStock>().AddPowerUpInList(this);
+        
+        Destroy(gameObject);
     }
 
     public virtual void Use()

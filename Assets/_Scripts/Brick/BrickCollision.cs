@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -19,16 +20,11 @@ public class BrickCollision : MonoBehaviour
         CalculateDropRate();
     }
 
-    private void OnCollisionEnter2D(Collision2D other)
+    private void OnDisable()
     {
-        if (!other.gameObject.TryGetComponent(out BallMovement ball)) return;
-        
-        gameObject.SetActive(false);
+        if (!lootEnabled) return;
 
-        if (lootEnabled)
-        {
-            GeneratePowerUp();
-        }
+        GeneratePowerUp();
     }
 
     private void CalculateDropRate()
@@ -45,8 +41,8 @@ public class BrickCollision : MonoBehaviour
         Instantiate(dropPowerUpData.powerUpPrefab, transform.position, Quaternion.identity);
     }
 
-    public void DisableColliders()
+    public void DisableColliders(bool state)
     {
-        
+        GetComponent<BoxCollider2D>().enabled = state;
     }
 }

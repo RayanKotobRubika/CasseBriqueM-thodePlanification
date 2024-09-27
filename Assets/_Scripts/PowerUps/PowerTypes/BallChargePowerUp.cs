@@ -10,11 +10,6 @@ public class BallChargePowerUp : PowerUp
         Type = PowerUpList.BallCharge;
     }
 
-    private void Start()
-    {
-        Use();
-    }
-
     public override void Use()
     {
         GameManager.Instance.Racket.AddBallCharge();
