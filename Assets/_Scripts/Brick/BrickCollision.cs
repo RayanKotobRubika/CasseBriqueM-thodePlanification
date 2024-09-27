@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -18,9 +19,9 @@ public class BrickCollision : MonoBehaviour
         CalculateDropRate();
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnCollisionEnter2D(Collision2D other)
     {
-        if (other.gameObject.GetComponent<Rigidbody2D>()) //Mettre GetComponent Ball
+        if (other.gameObject.GetComponent<Ball>())
         {
             gameObject.SetActive(false);
 

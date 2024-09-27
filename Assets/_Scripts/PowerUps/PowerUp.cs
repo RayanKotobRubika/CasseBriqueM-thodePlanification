@@ -6,7 +6,7 @@ public class PowerUp : MonoBehaviour
 
     public virtual void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.GetComponent<Rigidbody2D>()) //Mettre GetComponent Raquette
+        if (other.gameObject.GetComponent<Racket>())
         {
             other.GetComponent<PowerUpStock>().AddPowerUpInGoodList(this);
             gameObject.SetActive(false);
