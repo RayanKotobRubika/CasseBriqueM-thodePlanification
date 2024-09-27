@@ -23,8 +23,6 @@ public class BallMovement : MonoBehaviour
     {
         if (transform.position.y < MinY)
         {
-            transform.position = BallSpawnPoint.position;
-            _movingDirection = Vector2.down;
         }
     }
 
@@ -65,6 +63,11 @@ public class BallMovement : MonoBehaviour
     private void FlipVectorHorizontaly()
     {
         _movingDirection = new Vector2(-_movingDirection.x, _movingDirection.y).normalized;
+    }
+
+    public void SetBallDirection(Vector2 moveDirection)
+    {
+        _movingDirection = moveDirection;
     }
     
 }

@@ -4,14 +4,33 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    public static GameManager Instance { get; private set; } = null;
+
+    public RacketHealth Racket;
+    public BallMovement Ball;
+    
+    private void Awake()
     {
-        
+        if (Instance != null && Instance != this)
+        {
+            Destroy(this.gameObject);
+            return;
+        }
+        else
+        {
+            Instance = this;
+        }
+        DontDestroyOnLoad(this.gameObject);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void HandleBallLoss()
+    {
+        transform.position = Ball.BallSpawnPoint.position;
+        Ball.SetBallDirection(Vector2.zero);
+        Racket.LoseBall();
+    }
+
+    public void GameLost()
     {
         
     }

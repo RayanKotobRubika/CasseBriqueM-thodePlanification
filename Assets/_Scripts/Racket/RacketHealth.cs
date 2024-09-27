@@ -11,9 +11,11 @@ public class RacketHealth : MonoBehaviour
     {
         _currentBallNumber = InitialBallNumber;
     }
-
-    void Update()
+    
+    public void LoseBall()
     {
-        
+        _currentBallNumber--;
+        if (_currentBallNumber <= 0)
+            GameManager.Instance.GameLost();
     }
 }
