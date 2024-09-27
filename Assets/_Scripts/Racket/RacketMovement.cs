@@ -4,12 +4,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class Racket : MonoBehaviour
+public class RacketMovement : MonoBehaviour
 {
     public float Radius;
     public Transform RacketZone;
     public Vector2 AreaSize;
-    public float BallSendSpeed;
 
     private void Awake()
     {
@@ -20,7 +19,8 @@ public class Racket : MonoBehaviour
 
     private void Start()
     {
-        
+        Cursor.lockState = CursorLockMode.Confined;
+        Cursor.visible = false;
     }
 
     private void Update()
