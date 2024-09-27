@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MenuManager : MonoBehaviour
 {
@@ -9,6 +11,12 @@ public class MenuManager : MonoBehaviour
     
     [Range(0, 5)] private int levelsUnlocked;
     [Range(0, 5)] public int levelSelectedIndex = 0;
+
+    private GameObject pauseMenu;
+    private GameObject previousMenu;
+    GameObject currentMenu;
+    [SerializeField]  GameObject victory;
+    [SerializeField] GameObject defeat;
     
     [Range(0, 100)] public int generalVolume = 100;
     [Range(0, 100)] public int vfxVolume = 100;
@@ -27,17 +35,68 @@ public class MenuManager : MonoBehaviour
             instance = this; 
         } 
     }
+
+    private void Start()
+    {
+        if (!transform.GetChild(0).gameObject.activeSelf)
+        {
+            pauseMenu = transform.GetChild(4).gameObject;
+        }
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            TogglePause();
+        }
+    }
+
+    public void TogglePause()
+    {
+        if (pauseMenu!=null)
+        {
+            pauseMenu.SetActive(!pauseMenu.activeSelf);
+        }
+        else
+        {
+            Debug.Log("Impossible de mettre pause ici");
+        }
+    }
     
     public void LaunchGame()
     {
         if (levelsUnlocked >= levelSelectedIndex)
         {
+            pauseMenu = transform.GetChild(4).gameObject;
             SceneManager.LoadScene(levelSelectedIndex + 1);
         }
         else
         {
             Debug.Log("This level is not unlocked");
         }
+    }
+
+    public void OpenWindow(GameObject window)
+    {
+        window.SetActive(true);
+        if (pauseMenu && pauseMenu.activeSelf)
+        {
+            previousMenu = pauseMenu;
+        }
+        else
+        {
+            previousMenu = window.transform.parent.GetChild(0).gameObject;
+        }
+        previousMenu.SetActive(false);
+        currentMenu = window;
+    }
+
+    public void CloseWindow()
+    {
+        previousMenu.SetActive(true);
+        currentMenu.SetActive(false);
+        currentMenu = null;
     }
 
     public void ToggleFullscreen()
@@ -50,8 +109,33 @@ public class MenuManager : MonoBehaviour
        debugMode = !debugMode;
     }
 
+    public void BackToMainMenu()
+    {
+        SceneManager.LoadScene(0);
+    }
+
     public void QuitGame()
     {
         Application.Quit();
+    }
+
+    public void EndMenu(int score)
+    {
+        // recup le score du gamemanager
+        Time.timeScale = 0;
+        previousMenu.SetActive(false);
+        if (currentMenu)
+        {
+            currentMenu.SetActive(false);
+        }
+        
+        if (score > 1)
+        {
+            victory.SetActive(true);
+        }
+        else
+        {
+            defeat.SetActive(true);
+        }
     }
 }
