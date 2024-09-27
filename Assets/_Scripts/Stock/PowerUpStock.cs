@@ -5,24 +5,41 @@ using UnityEngine;
 
 public class PowerUpStock : MonoBehaviour
 {
-    private Dictionary<Type, IList> PowerUpDictionary = new Dictionary<Type, IList>();
+    public static PowerUpStock instance;
+    
+    private Dictionary<Type, IList> powerUpDictionary = new Dictionary<Type, IList>();
+    public Dictionary<Type, IList> PowerUpDictionary => powerUpDictionary;
 
     private List<GhostPowerUp> _ghostPowerUps = new List<GhostPowerUp>();
-    private List<ElectricPowerUp> _electriPowerUps = new List<ElectricPowerUp>();
+    public List<GhostPowerUp> GhostPowerUps => _ghostPowerUps;
+
+    private List<OneShotBrickPowerUp> _oneShotBrickPowerUps = new List<OneShotBrickPowerUp>();
+    public List<OneShotBrickPowerUp> OneShotBrickPowerUps => _oneShotBrickPowerUps;
+    private void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
     private void Start()
     {
-        PowerUpDictionary[typeof(GhostPowerUp)] = _ghostPowerUps;
-        PowerUpDictionary[typeof(ElectricPowerUp)] = _electriPowerUps;
+        powerUpDictionary[typeof(GhostPowerUp)] = _ghostPowerUps;
+        powerUpDictionary[typeof(OneShotBrickPowerUp)] = _oneShotBrickPowerUps;
     }
 
     public void AddPowerUpInGoodList(PowerUp powerUp)
     {
         var powerUpType = powerUp.GetType();
 
-        if (PowerUpDictionary.ContainsKey(powerUpType))
+        if (powerUpDictionary.ContainsKey(powerUpType))
         {
-            PowerUpDictionary[powerUpType].Add(powerUp);
+            powerUpDictionary[powerUpType].Add(powerUp);
             Debug.Log($"{powerUp.powerUpName} ajouté à la liste !");
         }
     }

@@ -3,10 +3,9 @@ using UnityEngine;
 public class PowerUp : MonoBehaviour
 {
     public string powerUpName;
-
     public virtual void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.GetComponent<Racket>())
+        if (other.gameObject.GetComponent<Rigidbody2D>()) // à changer
         {
             other.GetComponent<PowerUpStock>().AddPowerUpInGoodList(this);
             gameObject.SetActive(false);
