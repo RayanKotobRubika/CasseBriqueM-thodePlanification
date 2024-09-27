@@ -15,6 +15,8 @@ public class MenuManager : MonoBehaviour
     private GameObject pauseMenu;
     private GameObject previousMenu;
     GameObject currentMenu;
+    [SerializeField]  GameObject victory;
+    [SerializeField] GameObject defeat;
     
     [Range(0, 100)] public int generalVolume = 100;
     [Range(0, 100)] public int vfxVolume = 100;
@@ -36,7 +38,10 @@ public class MenuManager : MonoBehaviour
 
     private void Start()
     {
-        pauseMenu = FindObjectOfType<Canvas>().transform.GetChild(4).gameObject;
+        if (!transform.GetChild(0).gameObject.activeSelf)
+        {
+            pauseMenu = transform.GetChild(4).gameObject;
+        }
     }
 
     private void Update()
@@ -63,6 +68,7 @@ public class MenuManager : MonoBehaviour
     {
         if (levelsUnlocked >= levelSelectedIndex)
         {
+            pauseMenu = transform.GetChild(4).gameObject;
             SceneManager.LoadScene(levelSelectedIndex + 1);
         }
         else
@@ -74,7 +80,7 @@ public class MenuManager : MonoBehaviour
     public void OpenWindow(GameObject window)
     {
         window.SetActive(true);
-        if (pauseMenu.activeSelf)
+        if (pauseMenu && pauseMenu.activeSelf)
         {
             previousMenu = pauseMenu;
         }
@@ -111,5 +117,25 @@ public class MenuManager : MonoBehaviour
     public void QuitGame()
     {
         Application.Quit();
+    }
+
+    public void EndMenu(int score)
+    {
+        // recup le score du gamemanager
+        Time.timeScale = 0;
+        previousMenu.SetActive(false);
+        if (currentMenu)
+        {
+            currentMenu.SetActive(false);
+        }
+        
+        if (score > 1)
+        {
+            victory.SetActive(true);
+        }
+        else
+        {
+            defeat.SetActive(true);
+        }
     }
 }
