@@ -3,13 +3,15 @@ using Random = UnityEngine.Random;
 
 public class BrickCollision : MonoBehaviour
 {
-    [SerializeField] private float dropRate = 50f;
+    [SerializeField, Range(0f, 1f)] private float dropRate = 0.5f;
 
-    [SerializeField] private bool lootEnabled = false;
+    [SerializeField] private LootTableData lootTableData;
 
-    [SerializeField] private LootTable _lootTable;
+    private GameObject powerUpObject;
 
-    [SerializeField] private PowerUp dropPowerUp;
+    private PowerUpData dropPowerUpData;
+
+    private bool lootEnabled = false;
 
     private void Start()
     {
@@ -18,26 +20,28 @@ public class BrickCollision : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.GetComponent<Rigidbody2D>() && lootEnabled)
+        if (other.gameObject.GetComponent<Rigidbody2D>()) //Mettre GetComponent Ball
         {
-            dropPowerUp = _lootTable.GetDrop();
-            Debug.Log(dropPowerUp.powerUpName);
-            gameObject.SetActive(false); //ou destroy à voir
+            gameObject.SetActive(false);
+
+            if (lootEnabled)
+            {
+                GeneratePowerUp();
+            }
         }
     }
 
-    [ContextMenu("Test drop rate")]
     private void CalculateDropRate()
     {
-        float lootChance = Random.Range(0f, 100f);
+        var lootChance = Random.Range(0f, 1f);
 
-        if (lootChance <= dropRate)
-        {
-            lootEnabled = true;
-        }
-        else
-        {
-            lootEnabled = false;
-        }
+        lootEnabled = lootChance >= dropRate;
+    }
+
+    private void GeneratePowerUp()
+    {
+        dropPowerUpData = lootTableData.GetDrop();
+
+        Instantiate(dropPowerUpData.powerUpPrefab, transform.position, Quaternion.identity);
     }
 }
