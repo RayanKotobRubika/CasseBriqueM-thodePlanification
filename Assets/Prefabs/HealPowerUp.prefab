@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 5540421850142636383}
   - component: {fileID: 665107417937203723}
   - component: {fileID: 7489052599598756490}
-  - component: {fileID: 7209531445780074239}
+  - component: {fileID: -7396292289210936334}
   m_Layer: 0
-  m_Name: 1
+  m_Name: HealPowerUp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -149,7 +149,7 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.5
---- !u!114 &7209531445780074239
+--- !u!114 &-7396292289210936334
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -158,7 +158,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 551740980942986430}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2281ca4101971eb4db6708b3bbd2189f, type: 3}
+  m_Script: {fileID: 11500000, guid: b2b5d11d98ccabd44b91028f0690eb92, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  powerUpName: 

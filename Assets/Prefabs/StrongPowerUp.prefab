@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 5540421850142636383}
   - component: {fileID: 665107417937203723}
   - component: {fileID: 7489052599598756490}
-  - component: {fileID: 1341405886714376700}
+  - component: {fileID: -2718971669474122557}
   m_Layer: 0
-  m_Name: 2
+  m_Name: StrongPowerUp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -149,7 +149,7 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.5
---- !u!114 &1341405886714376700
+--- !u!114 &-2718971669474122557
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -161,4 +161,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0f17bc8de8f8a3479639da4d308b236, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  powerUpName: 
+  Type: 1
