@@ -1,4 +1,3 @@
-using System;
 using TMPro;
 using UnityEngine;
 
@@ -11,11 +10,6 @@ public class VisualSelectedPowerUp : MonoBehaviour
     private void Awake()
     {
         instance = this;
-    }
-
-    private void Start()
-    {
-       // selectedPowerUpText = gameObject.GetComponent<TextMeshProUGUI>();
     }
 
     private void Update()

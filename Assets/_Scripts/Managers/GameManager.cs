@@ -60,7 +60,7 @@ public class GameManager : MonoBehaviour
     {
         foreach (BrickCollision brick in Bricks)
         {
-            brick.DisableColliders(!BricksAreEnabled);
+           // brick.DisableColliders(!BricksAreEnabled);
         }
 
         BricksAreEnabled = !BricksAreEnabled;
