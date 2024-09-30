@@ -10,6 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a07c64ecf3180f4887bddb28b6839bd, type: 3}
-  m_Name: Item3
+  m_Name: HealPowerUpData
   m_EditorClassIdentifier: 
   powerUpPrefab: {fileID: 551740980942986430, guid: 4da51debc5c7b614dbe7051acb2e8d25, type: 3}
