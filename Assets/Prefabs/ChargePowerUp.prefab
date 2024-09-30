@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5540421850142636383}
   - component: {fileID: 665107417937203723}
   - component: {fileID: 7489052599598756490}
-  - component: {fileID: 1341405886714376700}
+  - component: {fileID: -113032400552507739}
   m_Layer: 0
   m_Name: ChargePowerUp
   m_TagString: Untagged
@@ -149,7 +149,7 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.5
---- !u!114 &1341405886714376700
+--- !u!114 &-113032400552507739
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -158,7 +158,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 551740980942986430}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b0f17bc8de8f8a3479639da4d308b236, type: 3}
+  m_Script: {fileID: 11500000, guid: 47dbe24fb859057479ba3dc7b89a227c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Type: 3
+  Type: 0

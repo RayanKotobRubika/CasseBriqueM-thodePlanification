@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/_Scripts/Stock.meta
 guid: 43720152412490b4c899dd82df52dcca
+========
+guid: 06e3c150b74a030418547c30fe3623b9
+>>>>>>>> RacketAndBall:Assets/_Scripts/Managers.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

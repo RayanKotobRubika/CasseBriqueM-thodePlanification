@@ -1,5 +1,9 @@
 fileFormatVersion: 2
-guid: 4fafbf4817b2ebf4fba8cf085b700f43
+<<<<<<<< HEAD:Assets/_Scripts/Pause.cs.meta
+guid: be973d0811646084893144bc5d8bebfe
+========
+guid: f3353da0353d1aa4e9da408892dac1ba
+>>>>>>>> RacketAndBall:Assets/_Scripts/Managers/GridManager.cs.meta
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2

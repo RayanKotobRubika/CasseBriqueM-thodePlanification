@@ -9,7 +9,9 @@ public class GameManager : MonoBehaviour
     public BrickCollision[,] Bricks;
 
     public bool BricksAreEnabled;
-    
+
+    public GridManager GridCreator;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -21,14 +23,27 @@ public class GameManager : MonoBehaviour
         {
             Instance = this;
         }
+
         DontDestroyOnLoad(this.gameObject);
+
+        PreInitializeGame();
     }
-    
+
     private void Start()
+    {
+        InitializeGame();
+    }
+
+    private void PreInitializeGame()
+    {
+        Bricks = new BrickCollision[8, 5];
+    }
+
+    private void InitializeGame()
     {
         BricksAreEnabled = true;
     }
-    
+
     public void HandleBallLoss()
     {
         Ball.transform.position = Ball.BallSpawnPoint.position;
@@ -45,7 +60,7 @@ public class GameManager : MonoBehaviour
     {
         foreach (BrickCollision brick in Bricks)
         {
-            brick.GetComponent<BoxCollider2D>().enabled = !BricksAreEnabled;
+            brick.DisableColliders(!BricksAreEnabled);
         }
 
         BricksAreEnabled = !BricksAreEnabled;

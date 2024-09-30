@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/_Scripts/Pause.cs.meta
+guid: 55c05bd1011191946952bbbceacbe2e0
+========
+guid: f3353da0353d1aa4e9da408892dac1ba
+>>>>>>>> RacketAndBall:Assets/_Scripts/Managers/GridManager.cs.meta
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
