@@ -21,8 +21,7 @@ public class BrickCollision : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
-        if (!other.gameObject.TryGetComponent(out BallMovement ball)) return;
-        
+      //  if (!other.gameObject.TryGetComponent(out BallMovement ball)) return;
         gameObject.SetActive(false);
 
         if (lootEnabled)

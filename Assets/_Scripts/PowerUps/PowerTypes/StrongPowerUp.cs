@@ -1,9 +1,7 @@
 public class StrongPowerUp : PowerUp
 {
-    private void Awake()
+    public override void UsePowerUp()
     {
-        Type = PowerUpList.Strong;
+        base.UsePowerUp();
     }
-    
-    
 }

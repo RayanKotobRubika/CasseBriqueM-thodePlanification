@@ -10,8 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1a07c64ecf3180f4887bddb28b6839bd, type: 3}
-  m_Name: Item1
+  m_Name: ChargePowerUpData
   m_EditorClassIdentifier: 
-  powerUpName: 1
-  powerUpSprite: {fileID: 0}
-  powerUpPrefab: {fileID: 551740980942986430, guid: bde2faa415328944185a754bab50b589, type: 3}
+  powerUpPrefab: {fileID: 551740980942986430, guid: 8a5e467653d4eca4b9e7c2b9541898e2, type: 3}

@@ -2,24 +2,25 @@ using UnityEngine;
 
 public class PowerUp : MonoBehaviour
 {
-    public PowerUpList Type;
-    
-    public enum PowerUpList
+    public string powerUpName;
+
+    public virtual void OnTriggerEnter2D(Collider2D other)
     {
-        Ghost,
-        Strong,
-        Heal,
-        BallCharge
-    }
-    
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (!other.gameObject.GetComponent<RacketMovement>()) return;
-        
-        other.GetComponent<PowerUpStock>().AddPowerUpInGoodList(this);
-        gameObject.SetActive(false);
+        if (other.gameObject.GetComponent<RacketMovement>())
+        {
+            other.GetComponent<PowerUpStock>().AddPowerUpInList(this);
+
+            if (GetType() != PowerUpStock.instance.selectedPowerList.GetType())
+            {
+                VisualSelectedPowerUp.instance.UpdateText();
+            }
+
+            gameObject.SetActive(false);
+        }
     }
 
-    public virtual void Use()
-    { }
+    public virtual void UsePowerUp()
+    {
+        Debug.Log("Hi");
+    }
 }
