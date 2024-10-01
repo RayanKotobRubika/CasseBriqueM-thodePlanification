@@ -8,9 +8,7 @@ public class GameManager : MonoBehaviour
     public BallMovement Ball;
     public BrickCollision[,] Bricks;
 
-    public bool BricksAreEnabled;
-
-    public GridManager GridCreator;
+    public bool brickColliderIsEnabled;
 
     private void Awake()
     {
@@ -41,7 +39,7 @@ public class GameManager : MonoBehaviour
 
     private void InitializeGame()
     {
-        BricksAreEnabled = true;
+        brickColliderIsEnabled = true;
     }
 
     public void HandleBallLoss()
@@ -60,9 +58,9 @@ public class GameManager : MonoBehaviour
     {
         foreach (BrickCollision brick in Bricks)
         {
-           // brick.DisableColliders(!BricksAreEnabled);
+            brick.DisableColliders(!brickColliderIsEnabled);
         }
 
-        BricksAreEnabled = !BricksAreEnabled;
+        brickColliderIsEnabled = !brickColliderIsEnabled;
     }
 }

@@ -14,6 +14,13 @@ public class BrickCollision : MonoBehaviour
 
     private bool lootEnabled = false;
 
+    private Collider2D brickCollider2D;
+
+    private void Awake()
+    {
+        brickCollider2D = GetComponent<Collider2D>();
+    }
+
     private void Start()
     {
         CalculateDropRate();
@@ -44,7 +51,8 @@ public class BrickCollision : MonoBehaviour
         Instantiate(dropPowerUpData.powerUpPrefab, transform.position, Quaternion.identity);
     }
 
-    public void DisableColliders()
+    public void DisableColliders(bool isEnabled)
     {
+        brickCollider2D.enabled = isEnabled;
     }
 }

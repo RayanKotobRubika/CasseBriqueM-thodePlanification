@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5540421850142636383}
   - component: {fileID: 665107417937203723}
   - component: {fileID: 7489052599598756490}
-  - component: {fileID: 7209531445780074239}
+  - component: {fileID: 5580843621273462461}
   m_Layer: 0
   m_Name: GhostPowerUp
   m_TagString: Untagged
@@ -149,7 +149,7 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.5
---- !u!114 &7209531445780074239
+--- !u!114 &5580843621273462461
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -161,4 +161,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2281ca4101971eb4db6708b3bbd2189f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Type: 0
+  powerUpName: 
