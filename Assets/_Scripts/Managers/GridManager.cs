@@ -37,18 +37,9 @@ public class GridManager : MonoBehaviour
         
         BrickCollision brick = Instantiate(BrickPrefab, pos, Quaternion.identity);
         
-        brick.Health.MaxHealth = 3;
+        brick.GetComponent<BrickHealth>().MaxHealth = 3;
 
-        int number = Random.Range(0, 4);
-        
-        brick.Color.Color = number switch
-        {
-            0 => ColorType.Color.Forest,
-            1 => ColorType.Color.Green,
-            2 => ColorType.Color.Grey,
-            3 => ColorType.Color.Red,
-            _ => brick.Color.Color
-        };
+        brick.GetComponent<BrickColor>().Color = (ColorType.Color)Random.Range(0, 4);
 
         GameManager.Instance.Bricks[x, y] = brick;
     }

@@ -25,7 +25,8 @@ public class BallMovement : MonoBehaviour
     private void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
-        _movingDirection = Vector2.down;
+        _movingDirection = Vector3.zero;
+        transform.position = BallSpawnPoint.position;
     }
 
     private void FixedUpdate()

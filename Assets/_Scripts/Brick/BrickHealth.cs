@@ -13,22 +13,29 @@ public class BrickHealth : MonoBehaviour
     }
 
     private int _currentHealth;
+    public int CurrentHealth
+    {
+        get => _currentHealth;
+        set => _currentHealth = value;
+    }
+
+    private BrickCollision _collision;
 
     private void Awake()
     {
-        _currentHealth = MaxHealth;
+        CurrentHealth = MaxHealth;
+        _collision = GetComponent<BrickCollision>();
     }
 
     public void TakeDamage()
     {
-        _currentHealth--;
-        if (_currentHealth <= 0)
+        CurrentHealth--;
+        if (CurrentHealth <= 0)
             KillBrick();
-            
     }
 
     private void KillBrick()
     {
-        // TODO : KILL BRIKC LOGIC
+        _collision.ToggleCollider();
     }
 }

@@ -22,4 +22,9 @@ public class BallAnimation : MonoBehaviour
     {
         GameManager.Instance.HandleBallLoss();
     }
+
+    public void UpdateColor()
+    {
+        _animator.SetInteger("IColor", (int)GameManager.Instance.CurrentBallColor.Color);
+    }
 }

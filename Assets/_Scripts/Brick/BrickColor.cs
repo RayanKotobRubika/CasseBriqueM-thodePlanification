@@ -4,5 +4,10 @@ using UnityEngine;
 
 public class BrickColor : MonoBehaviour
 {
-    public ColorType.Color Color;
+    private ColorType.Color _color;
+    public ColorType.Color Color
+    {
+        get => _color;
+        set => _color = value;
+    }
 }

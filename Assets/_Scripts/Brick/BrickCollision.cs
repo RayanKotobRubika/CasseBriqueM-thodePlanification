@@ -4,36 +4,29 @@ using Random = UnityEngine.Random;
 
 public class BrickCollision : MonoBehaviour
 {
-    private BrickColor _color;
-    public BrickColor Color
-    {
-        get => _color;
-        private set => _color = value;
-    }
+    private CircleCollider2D _collider;
     
+    private BrickColor _color;
     private BrickHealth _health;
-    public BrickHealth Health
-    {
-        get => _health;
-        private set => _health = value;
-    }
+    private BrickAnimation _animation;
 
     private void Awake()
     {
-        Color = GetComponent<BrickColor>();
-        Health = GetComponent<BrickHealth>();
+        _color = GetComponent<BrickColor>();
+        _health = GetComponent<BrickHealth>();
     }
 
-    private void OnCollisionEnter2D(Collision2D other)
+    public void HandleBallHit()
     {
-        if (!other.gameObject.TryGetComponent(out BallMovement ball)) return;
+        if (_color.Color != GameManager.Instance.CurrentBallColor.Color) return;
+        
+        _health.TakeDamage();
+        _animation.UpdateHealth();
+    }
 
-        Health.TakeDamage();
-
-        // if (lootEnabled)
-        // {
-        //     GeneratePowerUp();
-        // }
+    public void ToggleCollider()
+    {
+        _collider.enabled = !_collider.enabled;
     }
     
     #region PowerUp

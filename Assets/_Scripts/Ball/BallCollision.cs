@@ -42,12 +42,15 @@ public class BallCollision : MonoBehaviour
         
         // Bricks
         if (collision.gameObject.TryGetComponent(out BrickCollision brick))
-            collision.gameObject.SetActive(false);
+            brick.HandleBallHit();
                 
         // Racket
         RacketMovement racketMovement = collision.gameObject.GetComponent<RacketMovement>();
         if (racketMovement != null)
         {
+            GameManager.Instance.CurrentBallColor.UpdateColor();
+            GameManager.Instance.CurrentBallAnimation.UpdateColor();
+            GameManager.Instance.CurrentRacketColor.UpdateRacketColor();
             GameManager.Instance.CurrentBallMovement.SetBallDirection((transform.position - racketMovement.transform.position).normalized);
             return;
         }
