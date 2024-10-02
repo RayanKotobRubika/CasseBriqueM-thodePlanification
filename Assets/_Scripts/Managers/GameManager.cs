@@ -1,16 +1,26 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; } = null;
 
-    public RacketHealth Racket;
-    public BallMovement Ball;
-    public BrickCollision[,] Bricks;
+    [Header("Racket")]
+    public RacketHealth CurrentRacketHealth;
+    public RacketMovement CurrentRacketMovement;
+    public RacketColor CurrentRacketColor;
+    
+    [Header("Ball")]
+    public BallMovement CurrentBallMovement;
+    public BallAnimation CurrentBallAnimation;
+    public BallCollision CurrentBallCollision;
+    public BallColor CurrentBallColor;
 
-    public bool BricksAreEnabled;
-
+    [field: Header("Bricks")]
     public GridManager GridCreator;
+    
+    public bool BricksAreEnabled { get; private set; }
+    public BrickCollision[,] Bricks { get; private set; }
 
     private void Awake()
     {
@@ -46,9 +56,10 @@ public class GameManager : MonoBehaviour
 
     public void HandleBallLoss()
     {
-        Ball.transform.position = Ball.BallSpawnPoint.position;
-        Ball.SetBallDirection(Vector2.zero);
-        Racket.LoseBall();
+        CurrentBallCollision.ToggleCollider();
+        CurrentBallMovement.transform.position = CurrentBallMovement.BallSpawnPoint.position;
+        CurrentBallMovement.SetBallDirection(Vector2.zero);
+        CurrentRacketHealth.LoseBall();
     }
 
     public void GameLost()
