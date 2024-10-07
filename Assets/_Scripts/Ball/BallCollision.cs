@@ -42,7 +42,7 @@ public class BallCollision : MonoBehaviour
         
         // Bricks
         if (collision.gameObject.TryGetComponent(out BrickCollision brick))
-            brick.HandleBallHit();
+            brick.  HandleBallHit();
                 
         // Racket
         RacketMovement racketMovement = collision.gameObject.GetComponent<RacketMovement>();

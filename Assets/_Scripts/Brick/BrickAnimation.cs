@@ -8,15 +8,23 @@ public class BrickAnimation : MonoBehaviour
 {
     private Animator _animator;
     private BrickHealth _health;
+    private BrickColor _color;
 
     private void Awake()
     {
         _health = GetComponent<BrickHealth>();
         _animator = GetComponent<Animator>();
+        _color = GetComponent<BrickColor>();
+    }
+
+    private void Start()
+    {
+        UpdateHealth();
     }
 
     public void UpdateHealth()
     {
+        _animator.SetInteger("IColor", (int)_color.Color);
         _animator.SetInteger("IHealth", _health.CurrentHealth);
     }
 }

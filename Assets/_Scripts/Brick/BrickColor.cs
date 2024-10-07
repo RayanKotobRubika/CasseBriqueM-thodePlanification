@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class BrickColor : MonoBehaviour
 {
-    private ColorType.Color _color;
+    [SerializeField] private ColorType.Color _color;
     public ColorType.Color Color
     {
         get => _color;
