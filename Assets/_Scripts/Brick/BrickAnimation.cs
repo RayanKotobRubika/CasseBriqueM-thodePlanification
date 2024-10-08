@@ -19,10 +19,10 @@ public class BrickAnimation : MonoBehaviour
 
     private void Start()
     {
-        UpdateHealth();
+        UpdateDisplay();
     }
 
-    public void UpdateHealth()
+    public void UpdateDisplay()
     {
         _animator.SetInteger("IColor", (int)_color.Color);
         _animator.SetInteger("IHealth", _health.CurrentHealth);

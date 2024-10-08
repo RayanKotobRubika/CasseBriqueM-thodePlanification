@@ -4,7 +4,7 @@ using Random = UnityEngine.Random;
 
 public class BrickCollision : MonoBehaviour
 {
-    private CircleCollider2D _collider;
+    private BoxCollider2D _collider;
     
     private BrickColor _color;
     private BrickHealth _health;
@@ -12,16 +12,19 @@ public class BrickCollision : MonoBehaviour
 
     private void Awake()
     {
+        _collider = GetComponent<BoxCollider2D>();
+        
         _color = GetComponent<BrickColor>();
         _health = GetComponent<BrickHealth>();
+        _animation = GetComponent<BrickAnimation>();
     }
 
     public void HandleBallHit()
     {
         if (_color.Color != GameManager.Instance.CurrentBallColor.Color) return;
-        
+        Debug.Log("feur");
         _health.TakeDamage();
-        _animation.UpdateHealth();
+        _animation.UpdateDisplay();
     }
 
     public void ToggleCollider()

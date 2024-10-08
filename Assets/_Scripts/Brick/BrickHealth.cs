@@ -38,4 +38,9 @@ public class BrickHealth : MonoBehaviour
     {
         _collision.ToggleCollider();
     }
+
+    public void DisableBrick()
+    {
+        Destroy(gameObject);
+    }
 }
