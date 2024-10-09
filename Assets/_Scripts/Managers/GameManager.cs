@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -5,22 +6,32 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; } = null;
 
-    [Header("Racket")] public RacketHealth CurrentRacketHealth;
+    [Header("Racket")]
+    public RacketHealth CurrentRacketHealth;
     public RacketMovement CurrentRacketMovement;
     public RacketColor CurrentRacketColor;
-
-    [Header("Ball")] public BallMovement CurrentBallMovement;
+    
+    [Header("Ball")]
+    public BallMovement CurrentBallMovement;
     public BallAnimation CurrentBallAnimation;
     public BallCollision CurrentBallCollision;
     public BallColor CurrentBallColor;
 
-    [field: Header("Bricks")] public GridManager GridCreator;
-
+    [Header("Bricks")]
+    public GridManager GridCreator;
     public bool BricksAreEnabled { get; private set; }
     public BrickCollision[,] Bricks { get; private set; }
 
-    [SerializeField] private GameObject looseScreen;
+    [Header("UI")] 
+    public VisualScore CurrentVisualScore;
 
+    [Header("Score")] 
+    private int _highscore;
+    private int _score;
+    [SerializeField] private int _scoreOnBrickDamage;
+    [SerializeField] private int _scoreOnBrickDestory;
+    [SerializeField] private int _scoreOnBoardClear;
+    
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -45,7 +56,7 @@ public class GameManager : MonoBehaviour
 
     private void PreInitializeGame()
     {
-        Bricks = new BrickCollision[8, 5];
+        Bricks = new BrickCollision[1, 1];
     }
 
     private void InitializeGame()
@@ -59,21 +70,71 @@ public class GameManager : MonoBehaviour
         CurrentBallMovement.transform.position = CurrentBallMovement.BallSpawnPoint.position;
         CurrentBallMovement.SetBallDirection(Vector2.zero);
         CurrentRacketHealth.LoseBall();
+        CurrentVisualScore.UpdateLifeCountText(CurrentRacketHealth.CurrentBallNumber);
     }
 
     public void GameLost()
     {
-        Time.timeScale = 0;
-        looseScreen.SetActive(true);
+        // TODO : HANDLE GAME OVER LOGIC
     }
 
     public void ToggleBricks()
     {
         foreach (BrickCollision brick in Bricks)
         {
-            // brick.DisableColliders(!BricksAreEnabled);
+           // brick.DisableColliders(!BricksAreEnabled);
         }
 
         BricksAreEnabled = !BricksAreEnabled;
+    }
+
+    public void ScoreBrickDamage()
+    {
+        _score += _scoreOnBrickDamage;
+        CurrentVisualScore.UpdateCurrentScoreText(_score);
+    }
+    
+    public void ScoreBrickDestroyed()
+    {
+        _score += _scoreOnBrickDestory;
+        CurrentVisualScore.UpdateCurrentScoreText(_score);
+    }
+    
+    public void ScoreBoardDestroy()
+    {
+        _score += _scoreOnBoardClear;
+        CurrentVisualScore.UpdateCurrentScoreText(_score);
+    }
+
+    public void RemoveBrickFromList(BrickCollision brick)
+    {
+        for (int i = 0; i < 1; i++)
+        {
+            for (int j = 0; j < 1; j++)
+            {
+                if (Bricks[i, j].gameObject == brick.gameObject)
+                {
+                    Bricks[i, j] = null;
+                    return;
+                }
+            }
+        }
+    }
+
+    public void HandleEmptyGrid()
+    {
+        for (int i = 0; i < 1; i++)
+        {
+            for (int j = 0; j < 1; j++)
+            {
+                if (Bricks[i, j] != null)
+                {
+                    return;
+                }
+            }
+        }
+        AudioManager.Instance.PlaySFX("PowerUp");
+        ScoreBoardDestroy();
+        GridCreator.GenerateRandomGrid();
     }
 }

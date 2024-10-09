@@ -30,12 +30,23 @@ public class BrickHealth : MonoBehaviour
     public void TakeDamage()
     {
         CurrentHealth--;
+        GameManager.Instance.ScoreBrickDamage();
         if (CurrentHealth <= 0)
+        {
+            AudioManager.Instance.PlaySFX("Explosion");
             KillBrick();
+        }
+        else
+        {
+            AudioManager.Instance.PlaySFX("Hurt");
+        }
     }
 
     private void KillBrick()
     {
+        GameManager.Instance.ScoreBrickDestroyed();
+        GameManager.Instance.RemoveBrickFromList(GetComponent<BrickCollision>());
+        GameManager.Instance.HandleEmptyGrid();
         _collision.ToggleCollider();
     }
 
