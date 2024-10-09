@@ -22,7 +22,7 @@ public class BrickCollision : MonoBehaviour
     public void HandleBallHit()
     {
         if (_color.Color != GameManager.Instance.CurrentBallColor.Color) return;
-        Debug.Log("feur");
+        
         _health.TakeDamage();
         _animation.UpdateDisplay();
     }
