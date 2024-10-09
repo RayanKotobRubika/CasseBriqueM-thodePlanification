@@ -6,32 +6,29 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; } = null;
 
-    [Header("Racket")]
-    public RacketHealth CurrentRacketHealth;
+    [Header("Racket")] public RacketHealth CurrentRacketHealth;
     public RacketMovement CurrentRacketMovement;
     public RacketColor CurrentRacketColor;
-    
-    [Header("Ball")]
-    public BallMovement CurrentBallMovement;
+
+    [Header("Ball")] public BallMovement CurrentBallMovement;
     public BallAnimation CurrentBallAnimation;
     public BallCollision CurrentBallCollision;
     public BallColor CurrentBallColor;
 
-    [Header("Bricks")]
-    public GridManager GridCreator;
+    [Header("Bricks")] public GridManager GridCreator;
     public bool BricksAreEnabled { get; private set; }
     public BrickCollision[,] Bricks { get; private set; }
 
-    [Header("UI")] 
-    public VisualScore CurrentVisualScore;
+    [Header("UI")] public VisualScore CurrentVisualScore;
 
-    [Header("Score")] 
-    private int _highscore;
+    [Header("Score")] private int _highscore;
     private int _score;
     [SerializeField] private int _scoreOnBrickDamage;
     [SerializeField] private int _scoreOnBrickDestory;
     [SerializeField] private int _scoreOnBoardClear;
-    
+
+    [SerializeField] private GameObject looseScreen;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -75,14 +72,15 @@ public class GameManager : MonoBehaviour
 
     public void GameLost()
     {
-        // TODO : HANDLE GAME OVER LOGIC
+        Time.timeScale = 0;
+        looseScreen.SetActive(true);
     }
 
     public void ToggleBricks()
     {
         foreach (BrickCollision brick in Bricks)
         {
-           // brick.DisableColliders(!BricksAreEnabled);
+            // brick.DisableColliders(!BricksAreEnabled);
         }
 
         BricksAreEnabled = !BricksAreEnabled;
@@ -93,13 +91,13 @@ public class GameManager : MonoBehaviour
         _score += _scoreOnBrickDamage;
         CurrentVisualScore.UpdateCurrentScoreText(_score);
     }
-    
+
     public void ScoreBrickDestroyed()
     {
         _score += _scoreOnBrickDestory;
         CurrentVisualScore.UpdateCurrentScoreText(_score);
     }
-    
+
     public void ScoreBoardDestroy()
     {
         _score += _scoreOnBoardClear;
@@ -133,6 +131,7 @@ public class GameManager : MonoBehaviour
                 }
             }
         }
+
         AudioManager.Instance.PlaySFX("PowerUp");
         ScoreBoardDestroy();
         GridCreator.GenerateRandomGrid();
