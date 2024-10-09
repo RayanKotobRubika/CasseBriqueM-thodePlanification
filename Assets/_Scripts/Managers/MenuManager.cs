@@ -38,6 +38,8 @@ public class MenuManager : MonoBehaviour
 
     private void Start()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         if (!transform.GetChild(0).gameObject.activeSelf)
         {
             pauseMenu = transform.GetChild(4).gameObject;

@@ -2030,9 +2030,9 @@ MonoBehaviour:
   CurrentBallColor: {fileID: 1859719605}
   GridCreator: {fileID: 1214137301}
   CurrentVisualScore: {fileID: 14415770}
-  _scoreOnBrickDamage: 1
-  _scoreOnBrickDestory: 2
-  _scoreOnBoardClear: 20
+  _scoreOnBrickDamage: 150
+  _scoreOnBrickDestory: 300
+  _scoreOnBoardClear: 2000
   looseScreen: {fileID: 2033446151}
 --- !u!4 &887144543
 Transform:
