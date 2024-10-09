@@ -69,7 +69,7 @@ public class MenuManager : MonoBehaviour
         if (levelsUnlocked >= levelSelectedIndex)
         {
             pauseMenu = transform.GetChild(4).gameObject;
-            SceneManager.LoadScene(levelSelectedIndex + 1);
+            SceneManager.LoadScene(1);
         }
         else
         {
