@@ -475,6 +475,10 @@ PrefabInstance:
       propertyPath: m_hasFontAssetChanged
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2952430666341296645, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3052544970226256695, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -522,6 +526,10 @@ PrefabInstance:
     - target: {fileID: 3764323793682783679, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3778640507975967477, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3958669826614643203, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
       propertyPath: m_fontAsset

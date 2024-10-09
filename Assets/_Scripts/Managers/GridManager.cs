@@ -35,7 +35,7 @@ public class GridManager : MonoBehaviour
         Vector2 pos = new Vector2(GridCenter.position.x + (-4f + x) * brickSize.x + (-3.5f + x) * BrickSpacing.x,
             GridCenter.position.y + (2f - y) * brickSize.y + (2f - y) * BrickSpacing.y);
         
-        BrickCollision brick = Instantiate(BrickPrefab, pos, Quaternion.identity);
+        BrickCollision brick = Instantiate(BrickPrefab, pos, Quaternion.identity, GridCenter);
         
         brick.GetComponent<BrickHealth>().MaxHealth = 3;
 
