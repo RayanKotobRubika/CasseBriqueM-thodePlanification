@@ -6,6 +6,12 @@ public class RacketHealth : MonoBehaviour
 {
     public int InitialBallNumber;
     private int _currentBallNumber;
+
+    public int CurrentBallNumber
+    {
+        get => _currentBallNumber;
+        private set => _currentBallNumber = value;
+    }
     
     void Start()
     {
