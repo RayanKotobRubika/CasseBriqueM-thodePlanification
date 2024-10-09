@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -32,6 +31,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private int _scoreOnBrickDestory;
     [SerializeField] private int _scoreOnBoardClear;
     
+    [SerializeField] private GameObject looseScreen;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -56,7 +57,7 @@ public class GameManager : MonoBehaviour
 
     private void PreInitializeGame()
     {
-        Bricks = new BrickCollision[1, 1];
+        Bricks = new BrickCollision[8, 5];
     }
 
     private void InitializeGame()
@@ -75,14 +76,15 @@ public class GameManager : MonoBehaviour
 
     public void GameLost()
     {
-        // TODO : HANDLE GAME OVER LOGIC
+        Time.timeScale = 0;
+        looseScreen.SetActive(true);
     }
 
     public void ToggleBricks()
     {
         foreach (BrickCollision brick in Bricks)
         {
-           // brick.DisableColliders(!BricksAreEnabled);
+            // brick.DisableColliders(!BricksAreEnabled);
         }
 
         BricksAreEnabled = !BricksAreEnabled;
