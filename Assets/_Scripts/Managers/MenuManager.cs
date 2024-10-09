@@ -50,6 +50,15 @@ public class MenuManager : MonoBehaviour
         {
             TogglePause();
         }
+        
+        ManageSound();
+    }
+
+    public void ManageSound()
+    {
+        PlayerPrefs.SetInt("SFXVolume", vfxVolume);
+        PlayerPrefs.SetInt("MusicVolume", musicVolume);
+        PlayerPrefs.Save();
     }
 
     public void TogglePause()

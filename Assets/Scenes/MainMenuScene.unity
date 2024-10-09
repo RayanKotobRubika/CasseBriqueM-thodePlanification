@@ -415,9 +415,87 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3752453159360964142, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
-      propertyPath: m_IsActive
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_text
+      value: 'Retro Breaker
+
+'
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontSize
+      value: 49.74
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_colorMode
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 49.74
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColorGradient.topLeft.b
+      value: 0.3003738
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColorGradient.topLeft.g
+      value: 0.8490566
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColorGradient.topLeft.r
+      value: 0.3003738
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColorGradient.topRight.b
+      value: 0.3003738
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColorGradient.topRight.g
+      value: 0.8490566
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColorGradient.topRight.r
+      value: 0.3003738
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColorGradient.bottomLeft.b
+      value: 0.3003738
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColorGradient.bottomLeft.g
+      value: 0.8490566
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColorGradient.bottomLeft.r
+      value: 0.3003738
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColorGradient.bottomRight.b
+      value: 0.3003738
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColorGradient.bottomRight.g
+      value: 0.8490566
+      objectReference: {fileID: 0}
+    - target: {fileID: 5992225815174725168, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
+      propertyPath: m_fontColorGradient.bottomRight.r
+      value: 0.3003738
       objectReference: {fileID: 0}
     - target: {fileID: 6129827857131257911, guid: 3cdfcfd5d98923f4bbbd0d9fb4456e78, type: 3}
       propertyPath: m_Name

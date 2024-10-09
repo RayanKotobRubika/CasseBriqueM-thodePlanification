@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.VFX;
 
 public class AudioManager : MonoBehaviour
 {
@@ -21,6 +22,12 @@ public class AudioManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    private void Start()
+    {
+        MusicSource.volume = PlayerPrefs.GetInt("MusicSound", 0);
+        SFXSource.volume = PlayerPrefs.GetInt("SFXVolume", 0);
     }
 
     public void PlayMusic(string name)
