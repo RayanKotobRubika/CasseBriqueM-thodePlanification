@@ -6,6 +6,8 @@ public class VisualScore : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _highScoreText;
     [SerializeField] private TextMeshProUGUI _currentScoreText;
     [SerializeField] private TextMeshProUGUI _lifeCountText;
+    [SerializeField] private TextMeshProUGUI _loseHighScoreText;
+    [SerializeField] private TextMeshProUGUI _loseCurrentScoreText;
 
     private void Start()
     {
@@ -25,10 +27,12 @@ public class VisualScore : MonoBehaviour
     public void UpdateCurrentScoreText(int currentScore)
     {
         _currentScoreText.text = "" + currentScore;
+        _loseCurrentScoreText.text = "" + currentScore;
     }
 
     public void UpdateHighScoreText(int currentHighScore)
     {
         _highScoreText.text = "" + currentHighScore;
+        _loseHighScoreText.text = "" + currentHighScore;
     }
 }

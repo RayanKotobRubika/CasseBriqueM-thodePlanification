@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 public class GameManager : MonoBehaviour
@@ -63,6 +64,8 @@ public class GameManager : MonoBehaviour
     private void InitializeGame()
     {
         BricksAreEnabled = true;
+        _highscore = LoadHighScore();
+        CurrentVisualScore.UpdateHighScoreText(_highscore);
     }
 
     public void HandleBallLoss()
@@ -76,7 +79,14 @@ public class GameManager : MonoBehaviour
 
     public void GameLost()
     {
+        if (_score > _highscore)
+        {
+            SaveHighScore();
+            CurrentVisualScore.UpdateHighScoreText(_highscore);
+        }
         Time.timeScale = 0;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         looseScreen.SetActive(true);
     }
 
@@ -110,9 +120,9 @@ public class GameManager : MonoBehaviour
 
     public void RemoveBrickFromList(BrickCollision brick)
     {
-        for (int i = 0; i < 1; i++)
+        for (int i = 0; i < 8; i++)
         {
-            for (int j = 0; j < 1; j++)
+            for (int j = 0; j < 5; j++)
             {
                 if (Bricks[i, j].gameObject == brick.gameObject)
                 {
@@ -125,9 +135,9 @@ public class GameManager : MonoBehaviour
 
     public void HandleEmptyGrid()
     {
-        for (int i = 0; i < 1; i++)
+        for (int i = 0; i < 8; i++)
         {
-            for (int j = 0; j < 1; j++)
+            for (int j = 0; j < 5; j++)
             {
                 if (Bricks[i, j] != null)
                 {
@@ -138,5 +148,29 @@ public class GameManager : MonoBehaviour
         AudioManager.Instance.PlaySFX("PowerUp");
         ScoreBoardDestroy();
         GridCreator.GenerateRandomGrid();
+    }
+
+    public void ReturnToMainMenu()
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene(1);
+    }
+
+    public void PlayAgain()
+    {
+        Time.timeScale = 1;
+        SceneManager.LoadScene(0);
+    }
+    
+    private void SaveHighScore()
+    {
+        _highscore = _score;
+        PlayerPrefs.SetInt("HighScore", _highscore);
+        PlayerPrefs.Save();
+    }
+    
+    private int LoadHighScore()
+    {
+        return PlayerPrefs.GetInt("HighScore", 0);
     }
 }

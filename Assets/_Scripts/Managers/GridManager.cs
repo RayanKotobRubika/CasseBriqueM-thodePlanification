@@ -18,11 +18,11 @@ public class GridManager : MonoBehaviour
 
     public void GenerateRandomGrid()
     {
-        BrickCollision[,] grid = new BrickCollision[1, 1];
+        BrickCollision[,] grid = new BrickCollision[8, 5];
 
-        for (int i = 0; i < 1; i++)
+        for (int i = 0; i < 8; i++)
         {
-            for (int j = 0; j < 1; j++)
+            for (int j = 0; j < 5; j++)
             {
                 CreateBrick(i, j);
             }
