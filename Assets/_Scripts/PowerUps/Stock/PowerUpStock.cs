@@ -15,6 +15,8 @@ public class PowerUpStock : MonoBehaviour
     private List<StrongPowerUp> _strongPowerUps = new List<StrongPowerUp>();
     //   private List<ElectricPowerUp> _electriPowerUps = new List<ElectricPowerUp>();
 
+    public static bool powerUpUsed;
+
     public enum PowerUpTypes
     {
         Ghost,
@@ -57,6 +59,7 @@ public class PowerUpStock : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E) && selectedPowerList.Count > 0)
         {
             RemoveFirstSelectedPowerUp();
+            // bool disant qu'on est sous l'effet d'un truc
         }
     }
 
@@ -67,6 +70,7 @@ public class PowerUpStock : MonoBehaviour
         if (PowerUpDictionary.ContainsKey(powerUpType))
         {
             PowerUpDictionary[powerUpType].Add(powerUp);
+            powerUpUsed = true;
             //Debug.Log($"{powerUp.powerUpName} ajouté à la liste !");
         }
     }
