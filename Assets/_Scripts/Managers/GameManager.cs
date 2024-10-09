@@ -5,22 +5,21 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; } = null;
 
-    [Header("Racket")]
-    public RacketHealth CurrentRacketHealth;
+    [Header("Racket")] public RacketHealth CurrentRacketHealth;
     public RacketMovement CurrentRacketMovement;
     public RacketColor CurrentRacketColor;
-    
-    [Header("Ball")]
-    public BallMovement CurrentBallMovement;
+
+    [Header("Ball")] public BallMovement CurrentBallMovement;
     public BallAnimation CurrentBallAnimation;
     public BallCollision CurrentBallCollision;
     public BallColor CurrentBallColor;
 
-    [field: Header("Bricks")]
-    public GridManager GridCreator;
-    
+    [field: Header("Bricks")] public GridManager GridCreator;
+
     public bool BricksAreEnabled { get; private set; }
     public BrickCollision[,] Bricks { get; private set; }
+
+    [SerializeField] private GameObject looseScreen;
 
     private void Awake()
     {
@@ -64,14 +63,15 @@ public class GameManager : MonoBehaviour
 
     public void GameLost()
     {
-        // TODO : HANDLE GAME OVER LOGIC
+        Time.timeScale = 0;
+        looseScreen.SetActive(true);
     }
 
     public void ToggleBricks()
     {
         foreach (BrickCollision brick in Bricks)
         {
-           // brick.DisableColliders(!BricksAreEnabled);
+            // brick.DisableColliders(!BricksAreEnabled);
         }
 
         BricksAreEnabled = !BricksAreEnabled;
