@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class GridManager : MonoBehaviour
 {
@@ -33,7 +34,13 @@ public class GridManager : MonoBehaviour
         Vector2 brickSize = BrickPrefab.gameObject.GetComponent<BoxCollider2D>().size;
         Vector2 pos = new Vector2(GridCenter.position.x + (-4f + x) * brickSize.x + (-3.5f + x) * BrickSpacing.x,
             GridCenter.position.y + (2f - y) * brickSize.y + (2f - y) * BrickSpacing.y);
+        
         BrickCollision brick = Instantiate(BrickPrefab, pos, Quaternion.identity);
+        
+        brick.GetComponent<BrickHealth>().MaxHealth = 3;
+
+        brick.GetComponent<BrickColor>().Color = (ColorType.Color)Random.Range(0, 4);
+
         GameManager.Instance.Bricks[x, y] = brick;
     }
 }

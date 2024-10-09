@@ -15,6 +15,7 @@ public class RacketHealth : MonoBehaviour
     public void LoseBall()
     {
         _currentBallNumber--;
+        Debug.Log(_currentBallNumber);
         if (_currentBallNumber <= 0)
             GameManager.Instance.GameLost();
     }

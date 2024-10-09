@@ -1,31 +1,32 @@
+using System;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class BallMovement : MonoBehaviour
 {
-    public float MinY = -5.5f;
-    public float Speed = 10f;
+    [SerializeField] private float _speed = 10f;
+    public float Speed
+    {
+        get => _speed;
+        private set => _speed = value;
+    }
 
-    public Transform BallSpawnPoint;
+    [SerializeField] private Transform _ballSpawnPoint;
+    public Transform BallSpawnPoint
+    {
+        get => _ballSpawnPoint;
+        private set => _ballSpawnPoint = value;
+    }
 
     private Rigidbody2D _rb;
-
     private Vector2 _movingDirection;
-
-    private bool _hasCollided;
 
     private void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
-        _movingDirection = Vector2.down;
-        _hasCollided = false;
-    }
-
-    private void Update()
-    {
-        if (transform.position.y < MinY)
-            GameManager.Instance.HandleBallLoss();
-
-        _hasCollided = false;
+        _movingDirection = Vector3.zero;
+        transform.position = BallSpawnPoint.position;
     }
 
     private void FixedUpdate()
@@ -33,50 +34,19 @@ public class BallMovement : MonoBehaviour
         _rb.velocity = _movingDirection * Speed;
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (!GameManager.Instance.brickColliderIsEnabled && collision.gameObject.layer == 6)
-            GameManager.Instance.ToggleBricks();
-
-        RacketMovement racketMovement = collision.gameObject.GetComponent<RacketMovement>();
-
-        if (racketMovement != null)
-        {
-            _movingDirection = (transform.position - racketMovement.transform.position).normalized;
-            return;
-        }
-
-        Vector3 hit = collision.contacts[0].normal;
-        float angle = Vector3.Angle(hit, Vector3.up);
-
-        if (Mathf.Approximately(angle, 0) || Mathf.Approximately(angle, 180))
-        {
-            Debug.Log("Vert");
-            FlipVectorVerticaly();
-            return;
-        }
-        else
-        {
-            Debug.Log("Hori");
-            FlipVectorHorizontaly();
-            return;
-        }
-    }
-
-    private void FlipVectorVerticaly()
-    {
-        _movingDirection = new Vector2(_movingDirection.x, -_movingDirection.y).normalized;
-        _hasCollided = true;
-    }
-
-    private void FlipVectorHorizontaly()
-    {
-        _movingDirection = new Vector2(-_movingDirection.x, _movingDirection.y).normalized;
-        _hasCollided = true;
-    }
-
     public void SetBallDirection(Vector2 moveDirection)
     {
         _movingDirection = moveDirection;
     }
+
+    public void FlipVectorVerticaly()
+    {
+        _movingDirection = new Vector2(_movingDirection.x, -_movingDirection.y).normalized;
+    }
+    
+    public void FlipVectorHorizontaly()
+    {
+        _movingDirection = new Vector2(-_movingDirection.x, _movingDirection.y).normalized;
+    }
+    
 }

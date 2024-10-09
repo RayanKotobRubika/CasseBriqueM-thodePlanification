@@ -4,55 +4,61 @@ using Random = UnityEngine.Random;
 
 public class BrickCollision : MonoBehaviour
 {
-    [SerializeField, Range(0f, 1f)] private float dropRate = 0.5f;
-
-    [SerializeField] private LootTableData lootTableData;
-
-    private GameObject powerUpObject;
-
-    private PowerUpData dropPowerUpData;
-
-    private bool lootEnabled = false;
-
-    private Collider2D brickCollider2D;
+    private BoxCollider2D _collider;
+    
+    private BrickColor _color;
+    private BrickHealth _health;
+    private BrickAnimation _animation;
 
     private void Awake()
     {
-        brickCollider2D = GetComponent<Collider2D>();
+        _collider = GetComponent<BoxCollider2D>();
+        
+        _color = GetComponent<BrickColor>();
+        _health = GetComponent<BrickHealth>();
+        _animation = GetComponent<BrickAnimation>();
     }
 
-    private void Start()
+    public void HandleBallHit()
     {
-        CalculateDropRate();
+        if (_color.Color != GameManager.Instance.CurrentBallColor.Color) return;
+        Debug.Log("feur");
+        _health.TakeDamage();
+        _animation.UpdateDisplay();
     }
 
-    private void OnCollisionEnter2D(Collision2D other)
+    public void ToggleCollider()
     {
-        if (!other.gameObject.TryGetComponent(out BallMovement ball)) return;
-        gameObject.SetActive(false);
-
-        if (lootEnabled)
-        {
-            GeneratePowerUp();
-        }
+        _collider.enabled = !_collider.enabled;
     }
+    
+    #region PowerUp
+    
+    // [SerializeField, Range(0f, 1f)] private float dropRate = 0.5f;
+    // [SerializeField] private LootTableData lootTableData;
+    // private GameObject powerUpObject;
+    // private PowerUpData dropPowerUpData;
+    // private bool lootEnabled = false;
+    //
+    // private void CalculateDropRate()
+    // {
+    //     var lootChance = Random.Range(0f, 1f);
+    //
+    //     lootEnabled = lootChance >= dropRate;
+    // }
+    //
+    // private void GeneratePowerUp()
+    // {
+    //     dropPowerUpData = lootTableData.GetDrop();
+    //
+    //     Instantiate(dropPowerUpData.powerUpPrefab, transform.position, Quaternion.identity);
+    // }
+    //
+    // public void DisableColliders()
+    // {
+    // }
+    
+    #endregion
 
-    private void CalculateDropRate()
-    {
-        var lootChance = Random.Range(0f, 1f);
-
-        lootEnabled = lootChance >= dropRate;
-    }
-
-    private void GeneratePowerUp()
-    {
-        dropPowerUpData = lootTableData.GetDrop();
-
-        Instantiate(dropPowerUpData.powerUpPrefab, transform.position, Quaternion.identity);
-    }
-
-    public void DisableColliders(bool isEnabled)
-    {
-        brickCollider2D.enabled = isEnabled;
-    }
+    
 }
