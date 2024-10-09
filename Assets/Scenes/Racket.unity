@@ -166,9 +166,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad17eb5f4be1f264db671335fd70bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  highScoreNumber: {fileID: 195611497}
-  currentScoreNumber: {fileID: 67835213}
-  lifeNumber: {fileID: 1649731952}
+  highScoreText: {fileID: 195611497}
+  currentScoreText: {fileID: 67835213}
+  lifeCountText: {fileID: 1649731952}
 --- !u!1 &67835211
 GameObject:
   m_ObjectHideFlags: 0

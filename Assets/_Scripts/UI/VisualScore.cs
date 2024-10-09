@@ -3,22 +3,61 @@ using UnityEngine;
 
 public class VisualScore : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI highScoreNumber;
-    [SerializeField] private TextMeshProUGUI currentScoreNumber;
-    [SerializeField] private TextMeshProUGUI lifeNumber;
+    public static VisualScore instance;
+    
+    [SerializeField] private TextMeshProUGUI highScoreText;
+    [SerializeField] private TextMeshProUGUI currentScoreText;
+    [SerializeField] private TextMeshProUGUI lifeCountText;
 
-    private void UpdateLifeNumber()
+    private void Awake()
     {
-        lifeNumber.text = "x " + GameManager.Instance.CurrentRacketHealth.CurrentBallNumber;
+        PreInitialize();
+    }
+
+    private void PreInitialize()
+    {
+        CreateSingleton();
+    }
+
+    private void CreateSingleton()
+    {
+        if (instance == null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void Start()
+    {
+        Initialize();
+    }
+
+    private void Initialize()
+    {
+        UpdateCurrentScoreText(0);
     }
 
     private void Update()
     {
-        UpdateLifeNumber();
+        UpdateLifeCountText();
     }
 
-    private void UpdateSpecificText()
+    private void UpdateLifeCountText()
     {
-        
+        lifeCountText.text = "x " + GameManager.Instance.CurrentRacketHealth.CurrentBallNumber;
+    }
+
+    public void UpdateCurrentScoreText(int currentScore)
+    {
+        currentScoreText.text = "" + currentScore;
+    }
+
+    public void UpdateHighScoreText(int currentHighScore)
+    {
+        highScoreText.text = "" + currentHighScore;
     }
 }
