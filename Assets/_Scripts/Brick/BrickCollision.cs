@@ -21,7 +21,11 @@ public class BrickCollision : MonoBehaviour
 
     public void HandleBallHit()
     {
-        if (_color.Color != GameManager.Instance.CurrentBallColor.Color) return;
+        if (_color.Color != GameManager.Instance.CurrentBallColor.Color)
+        {
+            AudioManager.Instance.PlaySFX("Impact");
+            return;
+        }
         
         _health.TakeDamage();
         _animation.UpdateDisplay();
@@ -31,34 +35,5 @@ public class BrickCollision : MonoBehaviour
     {
         _collider.enabled = !_collider.enabled;
     }
-    
-    #region PowerUp
-    
-    // [SerializeField, Range(0f, 1f)] private float dropRate = 0.5f;
-    // [SerializeField] private LootTableData lootTableData;
-    // private GameObject powerUpObject;
-    // private PowerUpData dropPowerUpData;
-    // private bool lootEnabled = false;
-    //
-    // private void CalculateDropRate()
-    // {
-    //     var lootChance = Random.Range(0f, 1f);
-    //
-    //     lootEnabled = lootChance >= dropRate;
-    // }
-    //
-    // private void GeneratePowerUp()
-    // {
-    //     dropPowerUpData = lootTableData.GetDrop();
-    //
-    //     Instantiate(dropPowerUpData.powerUpPrefab, transform.position, Quaternion.identity);
-    // }
-    //
-    // public void DisableColliders()
-    // {
-    // }
-    
-    #endregion
-
     
 }
